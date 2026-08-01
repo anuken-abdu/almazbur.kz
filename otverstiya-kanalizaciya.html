@@ -138,8 +138,17 @@ h3{font-size:16px;font-weight:700;line-height:1.3}
 .ft-col li{margin-bottom:9px}
 .ft-bot{border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45)}
 .ft-bot .wrap{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding-top:18px;padding-bottom:18px}
-/* float */
-.wa{position:fixed;right:16px;bottom:16px;z-index:55;width:52px;height:52px;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+/* floats */
+.fab{position:fixed;right:16px;bottom:16px;z-index:55;display:flex;flex-direction:column;gap:10px}
+.fab a,.fab button{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;padding:0;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:background .18s,opacity .18s,visibility .18s}
+.fab .f-wa{background:#25D366}
+.fab .f-call{background:var(--acc)}
+.fab .f-call:hover{background:var(--acch)}
+.fab .f-top{background:var(--ink);opacity:0;visibility:hidden}
+.fab .f-top.on{opacity:1;visibility:visible}
+.fab .f-top:hover{background:var(--ink3)}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
+.back:hover{color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* crumbs */
 .crumbs{font-size:13px;color:rgba(255,255,255,.55)}
@@ -157,7 +166,8 @@ h3{font-size:16px;font-weight:700;line-height:1.3}
 .quiz{padding:38px 40px}
 .map{height:420px}
 .specs th,.specs td{padding:15px 18px;font-size:15px}
-.wa{right:24px;bottom:24px;width:58px;height:58px}
+.fab{right:24px;bottom:24px}
+.fab a,.fab button{width:56px;height:56px}
 }
 @media (min-width:1024px){
 .tiles{grid-template-columns:repeat(4,1fr)}
@@ -182,7 +192,7 @@ h3{font-size:16px;font-weight:700;line-height:1.3}
 <body>
 <header class="hd">
 <div class="wrap hd-in">
-<a href="index.html" class="logo" aria-label="АлмазБур — на главную"><svg viewBox="0 0 240 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="АлмазБур — алмазное бурение, Алматы"><rect x="0" y="4" width="36" height="36" fill="#E8600A"/><path d="M18 11 L27 20 L18 33 L9 20 Z" fill="#1D2830"/><path d="M9 20 H27" stroke="#E8600A" stroke-width="2"/><text x="46" y="24" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="1" fill="#FFFFFF">АЛМАЗБУР</text><text x="47" y="37" font-family="system-ui,Arial,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3" fill="#E8600A">БУРЕНИЕ · АЛМАТЫ</text></svg></a>
+<a href="index.html" class="logo" aria-label="АлмазБур — на главную"><svg viewBox="0 0 196 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="АлмазБур — алмазное бурение, Алматы"><text x="0" y="20" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="1" fill="#FFFFFF">АЛМАЗБУР</text><text x="1" y="33" font-family="system-ui,Arial,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3" fill="#E8600A">БУРЕНИЕ · АЛМАТЫ</text></svg></a>
 <nav class="nav"><a href="burenie-sten.html">Стены</a><a href="burenie-perekrytiy.html">Перекрытия</a><a href="burenie-betona.html">Бетон</a><a href="otverstiya-ventilyaciya.html">Вентиляция</a><a href="otverstiya-kanalizaciya.html" aria-current="page">Канализация</a><a href="index.html#portfolio">Работы</a><a href="index.html#contacts">Контакты</a></nav>
 <div class="hd-cta">
 <a href="tel:+77760404041" class="tel" data-conv="call">+7 776 040 40 41</a>
@@ -193,7 +203,7 @@ h3{font-size:16px;font-weight:700;line-height:1.3}
 </header>
 <div class="ovl" id="ovl"></div>
 <aside class="drw" id="drw" aria-label="Меню">
-<div class="drw-hd"><svg viewBox="0 0 240 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="АлмазБур — алмазное бурение, Алматы"><rect x="0" y="4" width="36" height="36" fill="#E8600A"/><path d="M18 11 L27 20 L18 33 L9 20 Z" fill="#1D2830"/><path d="M9 20 H27" stroke="#E8600A" stroke-width="2"/><text x="46" y="24" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="1" fill="#FFFFFF">АЛМАЗБУР</text><text x="47" y="37" font-family="system-ui,Arial,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3" fill="#E8600A">БУРЕНИЕ · АЛМАТЫ</text></svg><button class="burger" id="drwclose" aria-label="Закрыть меню"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="drw-hd"><svg viewBox="0 0 196 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="АлмазБур — алмазное бурение, Алматы"><text x="0" y="20" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="1" fill="#FFFFFF">АЛМАЗБУР</text><text x="1" y="33" font-family="system-ui,Arial,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3" fill="#E8600A">БУРЕНИЕ · АЛМАТЫ</text></svg><button class="burger" id="drwclose" aria-label="Закрыть меню"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <nav><a href="burenie-sten.html">Бурение стен</a><a href="burenie-perekrytiy.html">Бурение перекрытий</a><a href="burenie-betona.html">Бурение бетона</a><a href="otverstiya-ventilyaciya.html">Отверстия под вентиляцию</a><a href="otverstiya-kanalizaciya.html">Отверстия под канализацию</a><a href="almaznaya-rezka.html">Алмазная резка</a><a href="index.html#portfolio">Работы</a><a href="index.html#about">О компании</a><a href="index.html#contacts">Контакты</a>
 <div class="mt24"><a href="tel:+77760404041" class="tel" style="display:block;color:#fff;font-size:19px;font-weight:800;margin-bottom:14px" data-conv="call">+7 776 040 40 41</a>
 <a href="https://wa.me/77760404041?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20almazbur.kz.%20%D0%9D%D1%83%D0%B6%D0%BD%D0%BE%20%D0%B0%D0%BB%D0%BC%D0%B0%D0%B7%D0%BD%D0%BE%D0%B5%20%D0%B1%D1%83%D1%80%D0%B5%D0%BD%D0%B8%D0%B5." target="_blank" rel="noopener" class="btn full" data-conv="wa">Написать в WhatsApp</a></div>
@@ -201,7 +211,10 @@ h3{font-size:16px;font-weight:700;line-height:1.3}
 </aside>
 <section class="dark">
 <div class="wrap" style="padding-top:22px;padding-bottom:44px">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<a href="index.html" id="goBack" class="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Назад</a>
 <div class="crumbs"><a href="index.html">Главная</a> / <span>Отверстия под канализацию</span></div>
+</div>
 <h1 class="up mt16">Отверстия под канализацию<span class="acc"> и водопровод</span></h1>
 <p class="lead sub mt16" style="max-width:640px">Проходы под трубы 50–200 мм в фундаментах, стенах и перекрытиях. С точным уклоном по проекту, чтобы система работала самотёком.</p>
 <div class="mt24" style="display:flex;flex-wrap:wrap;gap:12px">
@@ -269,7 +282,7 @@ h3{font-size:16px;font-weight:700;line-height:1.3}
 <footer class="dark2 ft">
 <div class="wrap" style="padding-top:52px;padding-bottom:44px">
 <div class="grid g4">
-<div><svg viewBox="0 0 240 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="АлмазБур — алмазное бурение, Алматы"><rect x="0" y="4" width="36" height="36" fill="#E8600A"/><path d="M18 11 L27 20 L18 33 L9 20 Z" fill="#1D2830"/><path d="M9 20 H27" stroke="#E8600A" stroke-width="2"/><text x="46" y="24" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="1" fill="#FFFFFF">АЛМАЗБУР</text><text x="47" y="37" font-family="system-ui,Arial,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3" fill="#E8600A">БУРЕНИЕ · АЛМАТЫ</text></svg>
+<div><svg viewBox="0 0 196 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="АлмазБур — алмазное бурение, Алматы"><text x="0" y="20" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="1" fill="#FFFFFF">АЛМАЗБУР</text><text x="1" y="33" font-family="system-ui,Arial,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3" fill="#E8600A">БУРЕНИЕ · АЛМАТЫ</text></svg>
 <p class="sub mt16" style="font-size:14px">Алмазное бурение и резка в Алматы: выезд, замер, работы без пыли и уборка после себя.</p></div>
 <div class="ft-col"><div class="up mb16" style="font-size:13px;font-weight:700">Услуги</div><ul><li><a href="burenie-sten.html">Бурение стен</a></li><li><a href="burenie-perekrytiy.html">Бурение перекрытий</a></li><li><a href="burenie-betona.html">Бурение бетона</a></li></ul></div>
 <div class="ft-col"><div class="up mb16" style="font-size:13px;font-weight:700">&nbsp;</div><ul><li><a href="otverstiya-ventilyaciya.html">Отверстия под вентиляцию</a></li><li><a href="otverstiya-kanalizaciya.html">Отверстия под канализацию</a></li><li><a href="almaznaya-rezka.html">Алмазная резка</a></li><li><a href="index.html#portfolio">Работы</a></li><li><a href="index.html#about">О компании</a></li></ul></div>
@@ -284,8 +297,11 @@ h3{font-size:16px;font-weight:700;line-height:1.3}
 <a href="https://wa.me/77074534518" target="_blank" rel="noopener">Разработка сайта — студия Anuken</a>
 </div></div>
 </footer>
-<a href="https://wa.me/77760404041?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20almazbur.kz.%20%D0%9D%D1%83%D0%B6%D0%BD%D0%BE%20%D0%B0%D0%BB%D0%BC%D0%B0%D0%B7%D0%BD%D0%BE%D0%B5%20%D0%B1%D1%83%D1%80%D0%B5%D0%BD%D0%B8%D0%B5." target="_blank" rel="noopener" class="wa" aria-label="Написать в WhatsApp" data-conv="wa">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2z"/></svg></a>
+<div class="fab">
+<button type="button" class="f-top" id="toTop" aria-label="Наверх"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a href="tel:+77760404041" class="f-call" aria-label="Позвонить" data-conv="call"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg></a>
+<a href="https://wa.me/77760404041?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20almazbur.kz.%20%D0%9D%D1%83%D0%B6%D0%BD%D0%BE%20%D0%B0%D0%BB%D0%BC%D0%B0%D0%B7%D0%BD%D0%BE%D0%B5%20%D0%B1%D1%83%D1%80%D0%B5%D0%BD%D0%B8%D0%B5." target="_blank" rel="noopener" class="f-wa" aria-label="Написать в WhatsApp" data-conv="wa"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2z"/></svg></a>
+</div>
 <script>
 (function(){
  var b=document.getElementById('burger'),d=document.getElementById('drw'),
@@ -295,6 +311,16 @@ h3{font-size:16px;font-weight:700;line-height:1.3}
  b.addEventListener('click',open);c.addEventListener('click',close);o.addEventListener('click',close);
  d.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+(function(){
+ var t=document.getElementById('toTop');
+ function upd(){t.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>400);}
+ window.addEventListener('scroll',upd,{passive:true});upd();
+ t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+ var b=document.getElementById('goBack');
+ if(b)b.addEventListener('click',function(e){
+  if(document.referrer&&document.referrer.indexOf(location.host)>-1&&history.length>1){e.preventDefault();history.back();}
+ });
 })();
 /* Конверсии Google Ads: вставьте label из интерфейса вместо XXXXXXXX */
 var AW_CALL='AW-18362768285/XXXXXXXX', AW_WA='AW-18362768285/XXXXXXXX';
